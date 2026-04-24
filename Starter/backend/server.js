@@ -25,6 +25,18 @@ const publicDir = path.join(__dirname, 'public');
 
 async function connectToDatabase() {
   // Your code here
+  if (!process.env.MONGODB_URI) {
+    console.error('Error: MONGODB_URI is not defined in the environment variables.');
+    process.exit(1);
+  }
+
+  try {
+    await mongoose.connect(process.env.MONGODB_URI, { dbName: 'blog' });
+    console.log('Connected to MongoDB');
+  } catch (error) {
+    console.error('Error connecting to MongoDB:', error);
+    process.exit(1);
+  }
   throw new Error('connectToDatabase not implemented. See TODO above.')
 }
 
