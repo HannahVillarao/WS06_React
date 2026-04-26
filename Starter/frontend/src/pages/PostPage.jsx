@@ -18,6 +18,16 @@ function PostPage() {
 
   useEffect(() => {
     // TODO (student): Replace this placeholder with GET /api/posts/:id fetch logic.
+      fetch(`/api/posts/${id}`)
+        .then((res) => {
+          if (!res.ok) {  
+            throw new Error(`Error fetching post: ${res.statusText}`)
+          }
+          return res.json()
+        })
+        .then((data) => setPost(data))
+        .catch((err) => setError(err.message))
+        .finally(() => setLoading(false))
     setLoading(false)
   }, [id])
 
@@ -26,6 +36,19 @@ function PostPage() {
     setDeleting(true)
     setError('TODO: implement DELETE /api/posts/:id in PostPage')
     setDeleting(false)
+    
+      try {
+        const res = await fetch(`/api/posts/${id}`, {
+          method: 'DELETE',
+        })
+        if (!res.ok) {
+          throw new Error(`Error deleting post: ${res.statusText}`)
+        }
+        navigate('/blog')
+      } catch (err) {
+        setError(err.message)
+        setDeleting(false)
+      }
   }
 
   if (loading) return <p className="status-msg">Loading…</p>

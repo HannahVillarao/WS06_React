@@ -19,7 +19,22 @@ function EditPostPage() {
 
   useEffect(() => {
     // TODO (student): Replace this placeholder with GET /api/posts/:id fetch logic.
-    setLoading(false)
+        async function fetchPost() {
+          try {
+            const res = await fetch(`/api/posts/${id}`)
+            if (!res.ok) {
+              throw new Error(`Error fetching post: ${res.statusText}`)
+            }
+            const data = await res.json()
+            setPost(data)
+          } catch (err) {
+            setError(err.message)
+          } finally {
+            setLoading(false)
+          }
+        }
+
+        fetchPost() 
   }, [id])
 
   async function handleSubmit(e) {
@@ -28,8 +43,23 @@ function EditPostPage() {
     setError(null)
 
     // TODO (student): Implement PUT /api/posts/:id.
-    setError('TODO: implement PUT /api/posts/:id in EditPostPage')
-    setSubmitting(false)
+      try {
+        const res = await fetch(`/api/posts/${id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(post)
+        })
+        if (!res.ok) {
+          throw new Error(`Error updating post: ${res.statusText}`)
+        }
+        navigate(`/posts/${id}`)
+      } catch (err) {
+        setError(err.message)
+      } finally {
+        setSubmitting(false)
+      }
   }
 
   if (loading) return <p className="status-msg">Loading…</p>

@@ -19,8 +19,28 @@ function NewPostPage() {
     setError(null)
 
     // TODO (student): Implement this submit logic.
-    setError('TODO: implement POST /api/posts in NewPostPage')
-    setSubmitting(false)
+    constpost = {
+      title: e.target.title.value,
+      content: e.target.content.value,
+    }
+    try {
+      const res = await fetch('/api/posts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(post),
+      })
+      if (!res.ok) {
+        throw new Error(`Error creating post: ${res.statusText}`)
+      }
+      const createdPost = await res.json()
+      navigate(`/posts/${createdPost.id}`)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (

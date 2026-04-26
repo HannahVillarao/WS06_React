@@ -14,7 +14,16 @@ function HomePage() {
 
   useEffect(() => {
     // TODO (student): Replace this placeholder with real fetch logic.
-    setLoading(false)
+      fetch('/api/posts')
+        .then((res) => {
+          if (!res.ok) {
+            throw new Error(`Error fetching posts: ${res.statusText}`)
+          }
+          return res.json()
+        })
+        .then((data) => setPosts(data))
+        .catch((err) => setError(err.message))
+        .finally(() => setLoading(false))
   }, [])
 
   if (loading) return <p className="status-msg">Loading posts…</p>

@@ -61,6 +61,26 @@ router.put('/:id', async (req, res) => {
     return res.status(400).json({ error: 'Invalid post id' });
   }
 
+  try {
+    const updatedPost = await Post.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedPost) {
+      return res.status(404).json({ error: 'Post not found' });
+    }
+
+    return res.json(updatedPost);
+  } catch (error) {
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ error: error.message });
+    }
+
+    console.error(error);
+    return res.status(500).json({ error: 'Server error' });
+  }
   return res.status(501).json({ message: 'TODO: implement PUT /api/posts/:id' });
 });
 
@@ -76,6 +96,16 @@ router.delete('/:id', async (req, res) => {
     return res.status(400).json({ error: 'Invalid post id' });
   }
 
+  try {
+    const deletedPost = await Post.findByIdAndDelete(req.params.id);  
+    if (!deletedPost) {
+      return res.status(404).json({ error: 'Post not found' });
+    }
+    return res.json({ message: 'Post deleted successfully' });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: 'Server error' });
+  }
   return res.status(501).json({ message: 'TODO: implement DELETE /api/posts/:id' });
 });
 

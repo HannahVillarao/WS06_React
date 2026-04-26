@@ -3,7 +3,6 @@ const express = require('express');
 const mongoose = require('mongoose');
 require('dotenv').config();
 
-const pagesRouter = require('./routes/pages');
 const postsRouter = require('./routes/posts');
 
 const app = express();
@@ -37,14 +36,12 @@ async function connectToDatabase() {
     console.error('Error connecting to MongoDB:', error);
     process.exit(1);
   }
-  throw new Error('connectToDatabase not implemented. See TODO above.')
 }
 
 app.locals.publicDir = publicDir;
 app.use(express.json());
 app.use(express.static(publicDir));
 
-app.use('/', pagesRouter);
 app.use('/api/posts', postsRouter);
 
 app.use((req, res) => {
@@ -57,8 +54,8 @@ app.use((error, req, res, next) => {
 });
 
 connectToDatabase().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+  app.listen(3000, () => {
+    console.log(`Server is running on http://localhost:3000`);
     console.log('Mounted routers:');
     console.log('  / -> routes/pages.js');
     console.log('  /api/posts -> routes/posts.js');
